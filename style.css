@@ -142,3 +142,220 @@
   --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
   --shadow-large: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
+
+/* Testimonials */
+.testimonials {
+  padding: 48px 16px;
+}
+.testimonial-label {
+  color: var(--accent-400);
+  letter-spacing: 0.18em;
+  font-size: 17px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.testimonial-title {
+  margin-top: 8px;
+  font-size: 25px;
+  line-height: 1.2;
+  color: var(--text-900);
+}
+
+.testimonial-text {
+  color: var(--text-400);
+  margin-top: 16px;
+  line-height: 1.2;
+  font-size: 14px;
+}
+.discover-btn {
+  margin-top: 24px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: var(--secondary-500);
+  color: #fff;
+  font-weight: 600;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+.line {
+  width: 24px;
+  height: 2px;
+  background-color: currentColor;
+}
+/* Review Cards */
+.reviews {
+  margin-top: 48px;
+  display: grid;
+  gap: 16px;
+  justify-content: center;
+}
+.review-card {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 16px;
+  padding: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 08);
+}
+.review-card-grey {
+  background-color: var(--text-100);
+}
+.review-name {
+  align-self: end;
+  text-transform: uppercase;
+  font-size: 16px;
+  color: var(--text-900);
+  margin-bottom: 4px;
+}
+.review-job {
+  color: var(--accent-600);
+}
+
+.review-text {
+  margin-top: 16px;
+  line-height: 1.6;
+  color: var(--text-400);
+}
+.review-rating {
+  margin-top: 16px;
+  color: var(--text-400);
+}
+.rating-stars {
+  color: var(--secondary-500);
+  letter-spacing: 2px;
+}
+.rating-score {
+  color: var(--secondary-400);
+}
+.review-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  grid-row: 1 / span 4;
+  align-self: start;
+}
+
+/*  Blog and Review  */
+.blog {
+  padding: 48px 16px;
+}
+.blog-label{
+  color: var(--accent-400);
+}
+.blog-label,
+.blog-title {
+  text-align: center;
+}
+.posts {
+  margin-top: 32px;
+  display: grid;
+  gap: 24px;
+}
+.post-card {
+  background-color: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.post-card-grey {
+  background-color: var(--text-100);
+}
+.post-image-wrap {
+  position: relative;
+}
+.post-image {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.post-tag {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  padding: 4px 10px;
+  background-color: var(--accent-500);
+  color: #fff;
+  font-size: 12px;
+}
+.post-tag-news{
+  background-color: var(--text-500);
+}
+.post-body {
+  padding: 16px;
+}
+.post-title {
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text-900);
+}
+.post-text {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-400);
+}
+.post-footer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--text-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.author-photo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-photo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.author-name {
+  font-size: 12px;
+  color: var(--text-400);
+}
+
+.author-name {
+  font-size: 12px;
+  color: var(--text-400);
+}
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--secondary-500);
+}
+.blog .discover-btn {
+  display: flex;
+  width: fit-content;
+  margin: 32px auto 0;
+}
+
+
+
+
+
