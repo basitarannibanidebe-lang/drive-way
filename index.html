@@ -3,86 +3,893 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="./public/logo.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
     <title>DriveWays</title>
   </head>
   <body>
-    <!-- TESTIMONIAL SECTION -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-gas" viewBox="0 0 24 24">
+        <path
+          d="M12.75 3H6.75C6.336 3 6 3.336 6 3.75V9.75C6 10.164 6.336 10.5 6.75 10.5H12.75C13.164 10.5 13.5 10.164 13.5 9.75V3.75C13.5 3.336 13.164 3 12.75 3ZM12 9H7.5V4.5H12V9Z"
+          fill="currentColor"
+        />
+        <path
+          d="M22.281 7.7145L19.275 4.7085C18.9825 4.416 18.507 4.416 18.2145 4.7085C17.922 5.001 17.922 5.4765 18.2145 5.769L21 8.5545V17.244C21 17.658 20.6625 17.994 20.25 17.994C19.8375 17.994 19.5 17.658 19.5 17.244V11.244C19.5 10.0035 18.4905 8.994 17.25 8.994H16.5V3C16.5 1.3455 15.1545 0 13.5 0H6C4.3455 0 3 1.3455 3 3V22.5H2.25C1.836 22.5 1.5 22.836 1.5 23.25C1.5 23.664 1.836 24 2.25 24H3.75H15.75H17.25C17.664 24 18 23.664 18 23.25C18 22.836 17.664 22.5 17.25 22.5H16.5V10.494H17.25C17.6625 10.494 18 10.83 18 11.244V17.244C18 18.4845 19.0095 19.494 20.25 19.494C21.4905 19.494 22.5 18.4845 22.5 17.244V8.244C22.5 8.0445 22.4205 7.854 22.281 7.7145ZM4.5 22.5V3C4.5 2.1735 5.172 1.5 6 1.5H13.5C14.328 1.5 15 2.1735 15 3V22.5H4.5Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-mileage" viewBox="0 0 24 24">
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12C0 18.627 5.373 24 12 24C18.627 24 24 18.627 24 12C24 5.373 18.627 0 12 0ZM12 22.5C6.21 22.5 1.5 17.79 1.5 12C1.5 6.21 6.21 1.5 12 1.5C17.79 1.5 22.5 6.21 22.5 12C22.5 17.79 17.79 22.5 12 22.5Z"
+          fill="currentColor"
+        />
+        <path
+          d="M19.809 7.545C19.8015 7.53 19.8015 7.515 19.794 7.5C19.7835 7.482 19.767 7.473 19.755 7.4565C18.1905 4.7955 15.3045 3 12 3C7.0365 3 3 7.0365 3 12C3 13.755 3.5055 15.456 4.4625 16.92C4.6065 17.1405 4.8465 17.2605 5.091 17.2605C5.232 17.2605 5.373 17.2215 5.5005 17.1375C5.847 16.911 5.9445 16.446 5.718 16.0995C4.9215 14.88 4.5 13.4625 4.5 12C4.5 7.8645 7.8645 4.5 12 4.5C14.5005 4.5 16.7055 5.742 18.069 7.6305L13.452 10.296C13.059 9.96 12.5565 9.75 12 9.75C10.7595 9.75 9.75 10.7595 9.75 12C9.75 13.2405 10.7595 14.25 12 14.25C13.2405 14.25 14.25 13.2405 14.25 12C14.25 11.8605 14.2335 11.724 14.208 11.5905L18.8235 8.9265C19.2495 9.867 19.5 10.902 19.5 12C19.5 13.4595 19.08 14.874 18.2865 16.0905C18.06 16.437 18.159 16.902 18.5055 17.1285C18.849 17.3535 19.3155 17.2545 19.5435 16.9095C20.496 15.4485 21 13.7505 21 12C21 10.3785 20.5635 8.8605 19.809 7.545ZM12 12.75C11.586 12.75 11.25 12.414 11.25 12C11.25 11.586 11.586 11.25 12 11.25C12.414 11.25 12.75 11.586 12.75 12C12.75 12.414 12.414 12.75 12 12.75Z"
+          fill="currentColor"
+        />
+        <path
+          d="M14.25 18H9.75C9.336 18 9 18.336 9 18.75C9 19.164 9.336 19.5 9.75 19.5H14.25C14.664 19.5 15 19.164 15 18.75C15 18.336 14.664 18 14.25 18Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-car" viewBox="0 0 24 24">
+        <path
+          d="M22.425 10.86L16.005 6.27C14.55 5.13 12.735 4.5 10.905 4.5H3C2.685 4.5 2.415 4.695 2.295 4.98C2.265 5.085 1.38 7.395 1.14 8.91C0.855 10.605 0.78 11.865 0.765 12.42L0.225 12.975C0.075 13.11 0 13.305 0 13.5V16.5C0 18.15 1.35 19.5 3 19.5C4.11 19.5 5.07 18.9 5.595 18H18.405C18.93 18.9 19.89 19.5 21 19.5C22.65 19.5 24 18.15 24 16.5V13.905C24 12.705 23.415 11.565 22.425 10.86ZM6.75 6H10.905C12.405 6 13.89 6.51 15.105 7.47L18.3 9.75H7.5C7.08 9.75 6.75 9.42 6.75 9V6ZM1.5 16.5C1.5 16.395 1.515 16.305 1.53 16.215C1.665 15.525 2.28 15 3 15C3.825 15 4.5 15.675 4.5 16.5C4.5 17.325 3.825 18 3 18C2.175 18 1.5 17.325 1.5 16.5ZM6 16.5C6 14.835 4.65 13.5 3 13.5C2.46 13.5 1.935 13.65 1.5 13.905V13.815L2.025 13.275C2.175 13.14 2.25 12.945 2.25 12.75C2.25 12.735 2.265 11.295 2.61 9.15C2.775 8.175 3.255 6.735 3.525 6H5.25V9C5.25 10.245 6.255 11.25 7.5 11.25H20.4L21.555 12.09C22.155 12.51 22.5 13.185 22.5 13.905C22.065 13.65 21.54 13.5 21 13.5C19.35 13.5 18 14.835 18 16.5H6ZM19.5 16.5C19.5 15.675 20.175 15 21 15C21.72 15 22.335 15.525 22.47 16.215C22.485 16.305 22.5 16.395 22.5 16.5C22.5 17.325 21.825 18 21 18C20.175 18 19.5 17.325 19.5 16.5Z"
+          fill="currentColor"
+        />
+        <path
+          d="M9.75 12H8.25C7.836 12 7.5 12.336 7.5 12.75C7.5 13.164 7.836 13.5 8.25 13.5H9.75C10.164 13.5 10.5 13.164 10.5 12.75C10.5 12.336 10.164 12 9.75 12Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <path
+          d="M12 16.5C10.3455 16.5 9 15.1545 9 13.5C9 11.8455 10.3455 10.5 12 10.5C13.6545 10.5 15 11.8455 15 13.5C15 15.1545 13.6545 16.5 12 16.5ZM12 12C11.172 12 10.5 12.672 10.5 13.5C10.5 14.328 11.172 15 12 15C12.828 15 13.5 14.328 13.5 13.5C13.5 12.672 12.828 12 12 12Z"
+          fill="currentColor"
+        />
+        <path
+          d="M23.8905 10.4625C23.1345 4.563 18.105 0 12 0C5.895 0 0.8655 4.563 0.1095 10.4625C0.045 10.9665 0 11.478 0 12C0 12.3 0.024 12.5925 0.045 12.8865C0.063 13.1325 0.0885 13.3755 0.1215 13.6155C0.1905 14.124 0.291 14.622 0.4215 15.108C1.527 19.233 4.767 22.4715 8.8905 23.577C9.3765 23.7075 9.8745 23.808 10.383 23.877C10.914 23.9505 11.451 24 12 24C12.549 24 13.086 23.9505 13.617 23.8785C14.1255 23.8095 14.6235 23.709 15.1095 23.5785C19.2345 22.473 22.473 19.233 23.5785 15.1095C23.709 14.6235 23.8095 14.1255 23.8785 13.617C23.9115 13.3755 23.937 13.1325 23.955 12.888C23.976 12.5925 24 12.3 24 12C24 11.478 23.955 10.9665 23.8905 10.4625ZM12 1.5C16.704 1.5 20.6955 4.6095 22.0275 8.8815C19.467 7.089 16.0395 6 12 6C7.9605 6 4.533 7.089 1.9725 8.8815C3.3045 4.6095 7.296 1.5 12 1.5ZM1.9545 15.0465C5.7225 15.2775 8.724 18.279 8.955 22.047C5.61 21.03 2.97 18.39 1.9545 15.0465ZM15.0465 22.0455C15.2775 18.2775 18.279 15.276 22.047 15.045C21.03 18.39 18.39 21.03 15.0465 22.0455ZM22.5 12C22.5 12.513 22.4505 13.0125 22.3785 13.506C17.505 13.5705 13.5705 17.505 13.506 22.3785C13.0125 22.4505 12.513 22.5 12 22.5C11.487 22.5 10.9875 22.4505 10.494 22.3785C10.4295 17.505 6.495 13.5705 1.6215 13.506C1.5495 13.0125 1.5 12.513 1.5 12C1.5 11.7075 1.521 11.421 1.5435 11.1345C3.96 8.871 7.6455 7.5 12 7.5C16.3545 7.5 20.04 8.871 22.4565 11.1345C22.479 11.421 22.5 11.7075 22.5 12Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-brand" viewBox="0 0 60 60">
+        <path
+          d="M1.73683 31.8158C2.13156 32.1316 2.5263 32.4473 2.92104 32.7631C3.31578 33.0789 3.78946 33.3158 4.1842 33.6316C4.65789 33.9473 5.13156 34.1842 5.60524 34.421C6.07893 34.6579 6.55263 34.8947 7.10526 35.1316C8.13158 35.5263 9.23682 35.921 10.3421 36.0789C11.4474 36.3158 12.6316 36.3947 13.8158 36.3947C15 36.3947 16.1842 36.2368 17.2895 36C17.6842 35.921 18 35.8421 18.3158 35.6842C17.4474 33.9473 16.9737 32.0526 16.9737 30C16.9737 26.8421 18.0789 24 19.8947 21.7894C19.5 21.1579 19.1053 20.5263 18.7105 19.8947C18 18.6316 17.4474 17.2895 16.9737 15.7895C16.5 14.2895 16.1842 12.7105 16.0263 11.1316C15.8684 9.55261 15.8684 7.89471 16.0263 6.31577C16.1053 5.52629 16.2631 4.73682 16.421 3.94734C16.5 3.7105 16.5 3.47366 16.5789 3.23682C6.78947 8.13155 0 18.3158 0 30.0789C0 30.1579 0 30.3158 0 30.3947C0.552632 30.7895 1.10525 31.2631 1.73683 31.8158Z"
+          fill="currentColor"
+        />
+        <path
+          d="M29.6845 0C29.5266 0.157895 29.2898 0.315787 29.1319 0.552629C28.5003 1.18421 27.8687 1.89474 27.2372 2.60526C26.9214 3 26.6056 3.39474 26.2898 3.78947C25.974 4.18421 25.7372 4.65789 25.4214 5.05263C25.1056 5.52631 24.8687 6 24.6319 6.47368C24.395 6.94737 24.1582 7.42105 23.9214 7.97368C23.5266 9 23.1319 10.1053 22.974 11.2105C22.7371 12.3158 22.6582 13.5 22.6582 14.6842C22.6582 15.8684 22.8161 17.0526 23.0529 18.1579C23.1319 18.3947 23.2108 18.6316 23.2108 18.8684C25.1845 17.6842 27.474 16.9737 29.9214 16.9737C33.1582 16.9737 36.1582 18.1579 38.3687 20.1316C38.6056 19.9737 38.8424 19.8158 39.1582 19.6579C40.4214 18.9474 41.7635 18.3947 43.2635 17.9211C44.7635 17.4474 46.3424 17.1316 47.9214 16.9737C49.5003 16.8158 51.1582 16.8158 52.7372 16.9737C53.5266 17.0526 54.3161 17.2105 55.1056 17.3684C55.8161 17.5263 56.6056 17.6842 57.3161 17.9211C52.6582 7.42105 42.1582 0.0789462 29.8424 0.0789462C29.9214 -1.20582e-06 29.8424 0 29.6845 0Z"
+          fill="currentColor"
+        />
+        <path
+          d="M29.0535 59.4473C29.685 58.8158 30.3166 58.1052 30.9482 57.3947C31.264 57 31.5798 56.6052 31.8956 56.2105C32.2114 55.8158 32.4482 55.3421 32.764 54.9473C33.0798 54.4737 33.3166 54 33.5535 53.5263C33.7903 53.0526 34.0272 52.5789 34.264 52.0263C34.6587 51 35.0535 49.8947 35.2113 48.7894C35.4482 47.6842 35.5272 46.5 35.5272 45.3158C35.5272 44.2105 35.3693 43.1052 35.1324 42C33.5535 42.6316 31.8166 43.0263 30.0798 43.0263C26.4482 43.0263 23.2114 41.5263 20.8429 39.2368C20.2903 39.6316 19.6587 40.0263 19.0271 40.3421C17.764 41.0526 16.4219 41.6052 14.9219 42.0789C13.4219 42.5526 11.8429 42.8684 10.264 43.0263C8.68505 43.1842 7.02715 43.1842 5.4482 43.0263C4.65873 42.9473 3.86925 42.7895 3.07978 42.6316C3.00083 42.6316 3.00082 42.6316 2.92188 42.6316C7.50082 52.421 17.2114 59.3684 28.6587 60C28.6587 59.7631 28.8166 59.6052 29.0535 59.4473Z"
+          fill="currentColor"
+        />
+        <path
+          d="M59.4474 30.9471C59.1316 30.6313 58.8948 30.3945 58.579 30.0787C57.9474 29.4471 57.2368 28.8155 56.5263 28.1839C56.1316 27.8681 55.7368 27.5523 55.3421 27.2366C54.9474 26.9208 54.4737 26.6839 54.079 26.3681C53.6053 26.0523 53.1316 25.8155 52.6579 25.5787C52.1842 25.3418 51.7105 25.105 51.1579 24.8681C50.1316 24.4734 49.0263 24.0787 47.921 23.9208C46.8158 23.6839 45.6316 23.605 44.4474 23.605C43.5 23.605 42.5526 23.7629 41.5263 23.9208C42.4737 25.7366 43.0263 27.7892 43.0263 29.9997C43.0263 33.7102 41.4474 37.026 39 39.3945C39.1579 39.6313 39.3158 39.8681 39.3947 40.105C40.1053 41.3681 40.6579 42.7102 41.1316 44.2102C41.6052 45.7102 41.921 47.2892 42.0789 48.8681C42.2368 50.4471 42.2368 52.105 42.0789 53.6839C42 54.4734 41.8421 55.2629 41.6842 56.0523C41.5263 56.605 41.4474 57.1576 41.2895 57.7102C51.7895 53.4471 59.2895 43.4208 59.8421 31.4997C59.7632 31.3418 59.6053 31.1839 59.4474 30.9471Z"
+          fill="currentColor"
+        />
+        <path
+          d="M30.0005 34.6578C32.6166 34.6578 34.7374 32.537 34.7374 29.9209C34.7374 27.3048 32.6166 25.1841 30.0005 25.1841C27.3844 25.1841 25.2637 27.3048 25.2637 29.9209C25.2637 32.537 27.3844 34.6578 30.0005 34.6578Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path
+          d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Z"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+
+    <section class="first" id="home">
+      <header>
+        <a href="#home" class="logo">
+          <span class="logo-img"><img src="./assets/logo.png" alt="" /></span>
+          <span class="logo-txt">driveways</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <a href="#home" class="nav-link active">Home</a>
+              <ul class="dropdown">
+                <li><a href="#home">Home Page 01</a></li>
+                <li><a href="#home" class="active">Home Page 02</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#about" class="nav-link">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a href="#cars" class="nav-link">Vehicles</a>
+            </li>
+            <li class="nav-item">
+              <a href="#why-us" class="nav-link">Features</a>
+            </li>
+          </ul>
+          <a href="#footer" class="nav-contact"
+            >Contact Us <span class="line"></span
+          ></a>
+        </nav>
+
+        <button
+          class="mnu"
+          id="menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg
+            width="36"
+            height="24"
+            viewBox="0 0 36 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 2H34"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke="#FF9D29"
+            />
+            <path
+              d="M14 12H34"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke="#FF9D29"
+            />
+            <path
+              d="M2 22H34"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke="#FF9D29"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-content">
+            <div class="button-section">
+              <div class="hero-title">
+                <p>plan your trip now</p>
+                <h1>explore the world with us</h1>
+              </div>
+              <div class="button">
+                <a href="#cars" class="btn"
+                  >Book a ride <span class="line"></span
+                ></a>
+                <p>or</p>
+                <button class="play-circle" aria-label="Play video">
+                  <svg
+                    width="52"
+                    height="52"
+                    viewBox="0 0 52 52"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="26"
+                      cy="26"
+                      r="25.5"
+                      fill="#FF9D29"
+                      fill-opacity="0.2"
+                      stroke="#FF9D29"
+                    />
+                    <path d="M37 26L19 36.3923V15.6077L37 26Z" fill="#FF9D29" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="paragraph">
+              <div class="paragraph-head">
+                <p>what’s new</p>
+                <img src="./assets/line.png" alt="" />
+              </div>
+              <div class="paragraph-body">
+                <p>
+                  Now You Can Rent A Car With The Various Facilities And
+                  Conveniences We Provide.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-img">
+            <div class="img-wrap">
+              <img
+                src="./assets/hero-car.jpg"
+                alt="White sedan in a showroom"
+              />
+            </div>
+            <div class="promo">
+              <img
+                src="./assets/Promo.png"
+                alt="Get 10% off for family car type"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="stat">
+      <div class="stat-content">
+        <div>
+          <div class="stat-item">
+            <p>CAR RENTED</p>
+            <h2>240</h2>
+          </div>
+          <div class="stat-item client">
+            <p>SATISFIED CLIENTS</p>
+            <h2>235</h2>
+          </div>
+        </div>
+        <div>
+          <div class="stat-item">
+            <p>YEARS EXPERIENCE</p>
+            <h2>12+</h2>
+          </div>
+          <div class="stat-item">
+            <p>CAR TYPES</p>
+            <h2>18</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-content">
+        <div class="about-title">
+          <p class="section-label">about us</p>
+          <h2 class="section-title">providing reliable car rentals</h2>
+        </div>
+        <div class="about-paragraph">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+        </div>
+        <div class="about-overview">
+          <div class="advantages">
+            <div class="ad-item ad-item1">
+              <svg
+                width="60"
+                height="60"
+                viewBox="0 0 60 60"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H41.5385L60 18.4615V60H0V0Z" fill="#FF9D29" />
+                <g clip-path="url(#clip0_2004_1818)">
+                  <path
+                    d="M30.0006 22.7885L31.6719 26.3492L35.4093 26.9207L32.7049 29.6917L33.3432 33.6058L30.0006 31.7578L26.6581 33.6058L27.2963 29.6917L24.5919 26.9207L28.3293 26.3492L30.0006 22.7885ZM30.0006 20.9856C29.3011 20.9856 28.6665 21.3894 28.369 22.0223L27.107 24.7122L24.3197 25.1376C23.6508 25.2404 23.0974 25.7074 22.8828 26.3474C22.6683 26.9874 22.8305 27.6959 23.3011 28.1791L25.3708 30.2993L24.8786 33.3155C24.7668 33.997 25.0553 34.6821 25.6196 35.0805C25.9297 35.2987 26.2939 35.4087 26.6581 35.4087C26.9573 35.4087 27.2584 35.3348 27.5307 35.1833L30.0006 33.8185L32.4706 35.1833C32.7428 35.3348 33.0439 35.4087 33.3432 35.4087C33.7073 35.4087 34.0715 35.2987 34.3816 35.0805C34.9459 34.6821 35.2344 33.997 35.1226 33.3155L34.6304 30.2993L36.7001 28.1791C37.1725 27.6959 37.3347 26.9892 37.1202 26.3474C36.9057 25.7055 36.3504 25.2386 35.6833 25.1376L32.896 24.7122L31.634 22.0223C31.3365 21.3894 30.7001 20.9856 30.0006 20.9856Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M30.0004 17.3798L39.0148 20.5348V31.042C39.0148 33.3804 38.0251 35.5979 36.3159 37.0943L30.0004 42.6202L23.6849 37.0943C21.9758 35.5979 20.986 33.3804 20.986 31.042V20.5348L30.0004 17.3798ZM30.0004 15.5769C29.7985 15.5769 29.5984 15.6112 29.4055 15.6779L20.391 18.8329C19.6681 19.0871 19.1831 19.7686 19.1831 20.5348V31.042C19.1831 33.9068 20.391 36.6076 22.4986 38.4519L28.8141 43.9777C29.1531 44.2752 29.5767 44.4231 30.0004 44.4231C30.4241 44.4231 30.8478 44.2752 31.1885 43.9777L37.504 38.4519C39.6098 36.6076 40.8177 33.9068 40.8177 31.042V20.5348C40.8177 19.7686 40.3327 19.0871 39.6098 18.8329L30.5954 15.6779C30.4025 15.6112 30.2023 15.5769 30.0004 15.5769Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_1818">
+                    <rect
+                      width="28.8462"
+                      height="28.8462"
+                      fill="white"
+                      transform="translate(15.5771 15.5769)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+              <p>safe &amp; Trusted</p>
+            </div>
+            <div class="ad-item ad-item2">
+              <svg
+                width="60"
+                height="60"
+                viewBox="0 0 60 60"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H41.5385L60 18.4615V60H0V0Z" fill="#020920" />
+                <g clip-path="url(#clip0_2004_1823)">
+                  <path
+                    d="M41.5315 19.1827H29.2971L23.7172 15.8347C23.4323 15.6634 23.1114 15.5769 22.7887 15.5769C22.5309 15.5769 22.2731 15.6328 22.0333 15.7428C21.4924 15.9934 21.1084 16.4946 21.011 17.0823L20.6613 19.1827H19.1829C17.1907 19.1827 15.5771 20.7963 15.5771 22.7884V42.6202C15.5771 43.6154 16.3848 44.4231 17.38 44.4231H42.6204C43.6156 44.4231 44.4233 43.6154 44.4233 42.6202V22.0745C44.4233 20.4771 43.1288 19.1827 41.5315 19.1827ZM22.7887 17.3798L34.8085 24.5913H21.5862L22.7887 17.3798ZM18.4906 21.1262C18.7034 21.036 18.9377 20.9856 19.1829 20.9856H20.3602L19.7598 24.5913H19.1829C18.1895 24.5913 17.38 23.7818 17.38 22.7884C17.38 22.0402 17.8398 21.3984 18.4906 21.1262ZM42.6204 37.2115H38.1132C36.6204 37.2115 35.4089 36 35.4089 34.5072C35.4089 33.0144 36.6204 31.8029 38.1132 31.8029H42.6204V37.2115ZM42.6204 30H38.1132C35.6288 30 33.606 32.0228 33.606 34.5072C33.606 36.9916 35.6288 39.0144 38.1132 39.0144H42.6204V40.8173V42.6202H17.38V25.8948C17.9119 26.2031 18.5231 26.3942 19.1829 26.3942H19.4588H42.6204V30ZM42.6204 24.5733V24.5913H38.3115L32.3025 20.9856H41.5315C42.1318 20.9856 42.6204 21.4741 42.6204 22.0745V24.5733Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M38.1134 35.4086C38.6112 35.4086 39.0148 35.005 39.0148 34.5072C39.0148 34.0093 38.6112 33.6057 38.1134 33.6057C37.6155 33.6057 37.2119 34.0093 37.2119 34.5072C37.2119 35.005 37.6155 35.4086 38.1134 35.4086Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_1823">
+                    <rect
+                      width="28.8462"
+                      height="28.8462"
+                      fill="white"
+                      transform="translate(15.5771 15.5769)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+              <p>Affordable Price</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="founder">
+            <div class="founder-info">
+              <img src="./assets/austin.png" alt="James Austin" />
+              <div class="founder-content">
+                <h3>james austin</h3>
+                <p>Founder &amp; CEO</p>
+              </div>
+            </div>
+            <div class="founder-signature">
+              <img
+                src="./assets/signature.png"
+                alt="James Austin's signature"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <img
+          src="./assets/car-rentals.jpg"
+          alt="A smiling driver at the wheel"
+        />
+        <button aria-label="Play video">
+          <svg
+            width="68"
+            height="68"
+            viewBox="0 0 68 68"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="0.5" y="0.5" width="67" height="67" fill="#FF9D29" />
+            <rect x="0.5" y="0.5" width="67" height="67" stroke="#FF9D29" />
+            <path d="M46 34L28 44.3923V23.6077L46 34Z" fill="white" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="list" id="cars">
+      <div class="list-title">
+        <div class="list-title-content">
+          <p class="section-label">cars list</p>
+          <h2 class="section-title">choose the car that you need</h2>
+        </div>
+        <a href="#cars" class="btn"
+          >Discover Vehicles <span class="line"></span
+        ></a>
+      </div>
+
+      <div class="list-cars">
+        <article class="cars-card">
+          <div class="cars-image">
+            <img src="./assets/retro.png" alt="Retro Zaporozhets" />
+          </div>
+          <div class="cars-detail">
+            <div class="detail-overview">
+              <div class="overview-title">
+                <div class="car-price">
+                  <h3>$69</h3>
+                  <p>/ Day</p>
+                </div>
+                <h4>retro zaporozhets</h4>
+              </div>
+              <div class="divider"></div>
+              <div class="overview-specification">
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gas" /></svg>
+                  <p>Diesel</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-mileage" /></svg>
+                  <p>5.000 Miles</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-car" /></svg>
+                  <p>Family</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gear" /></svg>
+                  <p>Manual</p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-button">
+              <p>AVAILABLE</p>
+              <a href="#" class="book-btn"
+                >Book Now <span class="line"></span
+              ></a>
+            </div>
+          </div>
+          <span class="cars-discount">20% Off</span>
+        </article>
+
+        <article class="cars-card cars-card-featured">
+          <div class="cars-image">
+            <img src="./assets/black.png" alt="Black Nissan GT-R" />
+          </div>
+          <div class="cars-detail">
+            <div class="detail-overview">
+              <div class="overview-title">
+                <div class="car-price">
+                  <h3>$79</h3>
+                  <p>/ Day</p>
+                </div>
+                <h4>black Nissan gt-r</h4>
+              </div>
+              <div class="divider"></div>
+              <div class="overview-specification">
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gas" /></svg>
+                  <p>Diesel</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-mileage" /></svg>
+                  <p>3.000 Miles</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-car" /></svg>
+                  <p>Sport</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gear" /></svg>
+                  <p>Automatic</p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-button">
+              <p>AVAILABLE</p>
+              <a href="#" class="book-btn"
+                >Book Now <span class="line"></span
+              ></a>
+            </div>
+          </div>
+          <span class="cars-discount">15% Off</span>
+        </article>
+
+        <article class="cars-card">
+          <div class="cars-image">
+            <img src="./assets/passat.png" alt="Volkswagen Passat" />
+          </div>
+          <div class="cars-detail">
+            <div class="detail-overview">
+              <div class="overview-title">
+                <div class="car-price">
+                  <h3>$59</h3>
+                  <p>/ Day</p>
+                </div>
+                <h4>Volkswagen passat</h4>
+              </div>
+              <div class="divider"></div>
+              <div class="overview-specification">
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gas" /></svg>
+                  <p>Diesel</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-mileage" /></svg>
+                  <p>7.000 Miles</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-car" /></svg>
+                  <p>Family</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gear" /></svg>
+                  <p>Automatic</p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-button">
+              <p>AVAILABLE</p>
+              <a href="#" class="book-btn"
+                >Book Now <span class="line"></span
+              ></a>
+            </div>
+          </div>
+          <span class="cars-discount">10% Off</span>
+        </article>
+
+        <article class="cars-card">
+          <div class="cars-image">
+            <img src="./assets/frv.png" alt="Brilliance Junjie FRV" />
+          </div>
+          <div class="cars-detail">
+            <div class="detail-overview">
+              <div class="overview-title">
+                <div class="car-price">
+                  <h3>$60</h3>
+                  <p>/ Day</p>
+                </div>
+                <h4>Brilliance Junjie FRV</h4>
+              </div>
+              <div class="divider"></div>
+              <div class="overview-specification">
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gas" /></svg>
+                  <p>Diesel</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-mileage" /></svg>
+                  <p>6.000 Miles</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-car" /></svg>
+                  <p>Family</p>
+                </div>
+                <div>
+                  <svg width="24" height="24"><use href="#icon-gear" /></svg>
+                  <p>Manual</p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-button">
+              <p>AVAILABLE</p>
+              <a href="#" class="book-btn"
+                >Book Now <span class="line"></span
+              ></a>
+            </div>
+          </div>
+          <span class="cars-discount">20% Off</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="why-choose-us" id="why-us">
+      <div class="wcu-title">
+        <p class="section-label">why choose us</p>
+        <h2 class="section-title">Providing Reliable Car Rentals</h2>
+      </div>
+      <div class="wcu-content">
+        <div class="us-image">
+          <img src="./assets/why-choose-us.png" alt="Off-road rental car" />
+        </div>
+        <div class="us-item">
+          <div class="us-item1">
+            <div class="us-item-icon">
+              <svg
+                width="50"
+                height="50"
+                viewBox="0 0 50 50"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H34.6154L50 15.3846V50H0V0Z" fill="#020920" />
+                <g clip-path="url(#clip0_2004_2765)">
+                  <path
+                    d="M24.998 21.9955C26.6555 21.9955 28.0034 20.6478 28.0034 18.9906C28.0034 17.3335 26.6555 15.9858 24.998 15.9858C23.3406 15.9858 21.9927 17.3335 21.9927 18.9906C21.9927 20.6478 23.3421 21.9955 24.998 21.9955ZM24.998 17.4882C25.8275 17.4882 26.5007 18.1613 26.5007 18.9906C26.5007 19.82 25.8275 20.4931 24.998 20.4931C24.1686 20.4931 23.4954 19.82 23.4954 18.9906C23.4954 18.1613 24.1701 17.4882 24.998 17.4882Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M36.9895 36.0579L32.5114 22.5362C32.4213 22.2057 32.1208 21.9954 31.7902 21.9954H30.1372C30.7082 20.8085 31.0088 19.7568 31.0088 18.8253C31.0088 15.5951 28.319 12.981 24.998 12.981C21.6771 12.981 18.9873 15.5951 18.9873 18.8253C18.9873 19.7568 19.2878 20.8085 19.8588 21.9954H18.266C17.9354 21.9954 17.6499 22.2057 17.5447 22.5362L13.0066 36.0579C12.9465 36.2832 12.9916 36.5236 13.1268 36.7189C13.262 36.8992 13.4875 37.0194 13.7279 37.0194H36.2682C36.5086 37.0194 36.734 36.8992 36.8692 36.7189C37.0195 36.5236 37.0496 36.2832 36.9895 36.0579ZM24.998 14.4834C27.4775 14.4834 29.5061 16.4215 29.5061 18.8253C29.5061 19.7117 29.1304 20.7183 28.6045 21.7099C28.5594 21.8001 28.4843 21.9052 28.4392 21.9954C28.2138 22.386 27.9884 22.7766 27.7329 23.1522C27.6578 23.2724 27.5676 23.3776 27.4925 23.4978C26.5909 24.7748 25.5991 25.8716 24.998 26.5026C24.412 25.8716 23.4202 24.7748 22.5036 23.4978C22.4284 23.3776 22.3383 23.2724 22.2631 23.1522C22.0077 22.7766 21.7823 22.386 21.5719 21.9954C21.5118 21.9052 21.4517 21.8001 21.3916 21.7099C20.8656 20.7183 20.49 19.7117 20.49 18.8253C20.49 16.4215 22.5186 14.4834 24.998 14.4834ZM14.7347 35.517L18.822 23.4978H20.7003C20.8055 23.663 20.9107 23.8433 21.0159 23.9936C22.0528 25.526 23.2699 26.8782 23.9161 27.5392C24.1866 27.8397 24.5923 28.005 24.998 28.005C25.4037 28.005 25.8095 27.8397 26.08 27.5392C26.7261 26.8782 27.9433 25.526 28.9801 23.9936C29.0853 23.8433 29.1905 23.663 29.2957 23.4978H31.2342L35.2614 35.517H14.7347Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_2765">
+                    <rect
+                      width="24.0385"
+                      height="24.0385"
+                      fill="white"
+                      transform="translate(12.981 12.981)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="us-item-content">
+              <h3>cross country drive</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+            </div>
+          </div>
+
+          <div class="us-item2">
+            <div class="us-item-icon">
+              <svg
+                width="50"
+                height="50"
+                viewBox="0 0 50 50"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H34.6154L50 15.3846V50H0V0Z" fill="#FF9D29" />
+                <g clip-path="url(#clip0_2004_2772)">
+                  <path
+                    d="M21.0246 24.4683C20.7316 24.1753 20.2554 24.1753 19.9624 24.4683C19.6694 24.7612 19.6694 25.2375 19.9624 25.5305L24.4696 30.0377C24.6153 30.1849 24.8077 30.2585 25 30.2585C25.1923 30.2585 25.3846 30.1849 25.5318 30.0392C25.8248 29.7462 25.8248 29.2699 25.5318 28.977L21.0246 24.4683Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M36.8001 13.2002C36.5071 12.9072 36.0308 12.9072 35.7379 13.2002L34.3782 14.5599C34.249 14.5268 34.1213 14.4832 33.9876 14.4832H33.9831H25.3548C24.9506 14.4848 24.5104 14.6695 24.2249 14.955L13.4287 25.7513C13.1417 26.0382 12.981 26.4274 12.981 26.833C12.981 27.2387 13.1417 27.6278 13.4287 27.9147L22.084 36.5701C22.383 36.8706 22.7751 37.0193 23.1673 37.0193C23.5594 37.0193 23.95 36.8706 24.249 36.5716L35.0453 25.7753C35.3307 25.4899 35.517 25.0512 35.517 24.647V16.0187C35.517 15.882 35.4749 15.7528 35.4389 15.6236L36.7986 14.2639C37.093 13.9694 37.093 13.4947 36.8001 13.2002ZM33.9831 24.7131L23.1477 35.5079L14.4909 26.8135L25.2826 16.0217C25.3007 16.0082 25.3457 15.9887 25.3548 15.9857H32.9524L29.5179 19.4201C29.0612 19.1527 28.5429 18.9905 28.0035 18.9905C27.3499 18.9905 26.7264 19.1978 26.2036 19.5899C25.5606 20.0722 25.1444 20.7738 25.0302 21.5686C24.9161 22.3634 25.1189 23.1551 25.5996 23.7966C26.1645 24.5509 27.063 25.0001 28.005 25.0001C28.6585 25.0001 29.282 24.7927 29.8049 24.4006C30.4479 23.9198 30.8641 23.2167 30.9783 22.4219C31.0759 21.7399 30.9272 21.0653 30.5816 20.4793L34.0146 17.0479V24.632C34.0116 24.6545 33.9936 24.6996 33.9831 24.7131ZM28.2243 21.7759C28.3716 21.9216 28.5639 21.9953 28.7562 21.9953C28.9485 21.9953 29.1408 21.9216 29.288 21.7759L29.4533 21.6107C29.6066 22.1861 29.4112 22.8201 28.9064 23.1972C28.6345 23.4 28.319 23.4977 28.005 23.4977C27.5483 23.4977 27.0975 23.2903 26.8016 22.8952C26.3043 22.2311 26.4395 21.2906 27.1036 20.7933C27.374 20.5905 27.6895 20.4929 28.0035 20.4929C28.1267 20.4929 28.2424 20.5454 28.3626 20.5755L28.2258 20.7122C27.9314 21.0067 27.9314 21.4814 28.2243 21.7759Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_2772">
+                    <rect
+                      width="24.0385"
+                      height="24.0385"
+                      fill="white"
+                      transform="translate(12.981 12.981)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="us-item-content">
+              <h3>no hidden charges</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+            </div>
+          </div>
+
+          <div class="us-item1">
+            <div class="us-item-icon">
+              <svg
+                width="50"
+                height="50"
+                viewBox="0 0 50 50"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H34.6154L50 15.3846V50H0V0Z" fill="#020920" />
+                <g clip-path="url(#clip0_2004_2779)">
+                  <path
+                    d="M25.0002 12.981C18.3626 12.981 12.981 18.3626 12.981 25.0002C12.981 31.6378 18.3626 37.0194 25.0002 37.0194C31.6378 37.0194 37.0194 31.6378 37.0194 25.0002C37.0194 18.3626 31.6378 12.981 25.0002 12.981ZM25.0002 35.517C19.2009 35.517 14.4834 30.7995 14.4834 25.0002C14.4834 19.2009 19.2009 14.4834 25.0002 14.4834C30.7995 14.4834 35.517 19.2009 35.517 25.0002C35.517 30.7995 30.7995 35.517 25.0002 35.517Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M25.0002 18.2392C25.4149 18.2392 25.7514 17.9026 25.7514 17.488V15.9856C25.7514 15.5709 25.4149 15.2344 25.0002 15.2344C24.5856 15.2344 24.249 15.5709 24.249 15.9856V17.488C24.249 17.9026 24.5856 18.2392 25.0002 18.2392Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M28.3805 19.1452C28.4992 19.2128 28.6284 19.2459 28.7561 19.2459C29.0161 19.2459 29.2685 19.1107 29.4082 18.8703L30.1594 17.5692C30.3667 17.2101 30.2435 16.7504 29.8844 16.5431C29.5254 16.3357 29.0656 16.4589 28.8583 16.818L28.1071 18.1191C27.8983 18.4782 28.0215 18.9379 28.3805 19.1452Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M34.0148 24.249H32.5124C32.0978 24.249 31.7612 24.5856 31.7612 25.0002C31.7612 25.4149 32.0978 25.7514 32.5124 25.7514H34.0148C34.4295 25.7514 34.766 25.4149 34.766 25.0002C34.766 24.5856 34.4295 24.249 34.0148 24.249Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M33.1823 28.8569L31.8812 28.1057C31.5221 27.8969 31.0624 28.0216 30.8551 28.3807C30.6477 28.7398 30.7709 29.1995 31.13 29.4068L32.4311 30.158C32.5498 30.2256 32.679 30.2587 32.8067 30.2587C33.0666 30.2587 33.319 30.1235 33.4587 29.8831C33.6661 29.524 33.5429 29.0643 33.1823 28.8569Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M21.1435 16.818C20.9346 16.4574 20.4749 16.3342 20.1173 16.5431C19.7582 16.7504 19.635 17.2086 19.8424 17.5692L20.5936 18.8703C20.7333 19.1107 20.9857 19.2459 21.2441 19.2459C21.3718 19.2459 21.501 19.2144 21.6197 19.1452C21.9788 18.9379 22.102 18.4782 21.8947 18.1191L21.1435 16.818Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M18.8703 20.5938L17.5692 19.8426C17.2086 19.6337 16.7504 19.7584 16.5431 20.1175C16.3342 20.4766 16.4574 20.9363 16.818 21.1436L18.1191 21.8948C18.2378 21.9639 18.3655 21.9955 18.4932 21.9955C18.7531 21.9955 19.0055 21.8603 19.1452 21.6199C19.3526 21.2608 19.2294 20.8011 18.8703 20.5938Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M18.2392 25.0002C18.2392 24.5856 17.9026 24.249 17.488 24.249H15.9856C15.5709 24.249 15.2344 24.5856 15.2344 25.0002C15.2344 25.4149 15.5709 25.7514 15.9856 25.7514H17.488C17.9026 25.7514 18.2392 25.4149 18.2392 25.0002Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M18.1191 28.1057L16.818 28.8569C16.4589 29.0643 16.3357 29.524 16.5431 29.8831C16.6828 30.1235 16.9352 30.2587 17.1951 30.2587C17.3228 30.2587 17.452 30.2271 17.5707 30.158L18.8718 29.4068C19.2309 29.1995 19.3541 28.7398 19.1467 28.3807C18.9364 28.0216 18.4752 27.8969 18.1191 28.1057Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M25.0003 27.6296C26.4501 27.6296 27.6295 26.4502 27.6295 25.0004C27.6295 24.7916 27.598 24.5903 27.5514 24.3949L33.1794 21.1453C33.5385 20.9379 33.6617 20.4782 33.4543 20.1191C33.2455 19.7585 32.7843 19.6368 32.4282 19.8442L26.8002 23.0939C26.3284 22.6492 25.6974 22.3712 25.0003 22.3712C23.5505 22.3712 22.3711 23.5506 22.3711 25.0004C22.3711 26.4502 23.5505 27.6296 25.0003 27.6296ZM25.0003 23.8736C25.6223 23.8736 26.1271 24.3784 26.1271 25.0004C26.1271 25.6224 25.6223 26.1272 25.0003 26.1272C24.3783 26.1272 23.8735 25.6224 23.8735 25.0004C23.8735 24.3784 24.3783 23.8736 25.0003 23.8736Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M27.254 31.0098H22.7468C22.3321 31.0098 21.9956 31.3463 21.9956 31.761C21.9956 32.1756 22.3321 32.5122 22.7468 32.5122H27.254C27.6687 32.5122 28.0052 32.1756 28.0052 31.761C28.0052 31.3463 27.6687 31.0098 27.254 31.0098Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_2779">
+                    <rect
+                      width="24.0385"
+                      height="24.0385"
+                      fill="white"
+                      transform="translate(12.981 12.981)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="us-item-content">
+              <h3>reserve anytime</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+            </div>
+          </div>
+
+          <div class="us-item1">
+            <div class="us-item-icon">
+              <svg
+                width="50"
+                height="50"
+                viewBox="0 0 50 50"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 0H34.6154L50 15.3846V50H0V0Z" fill="#020920" />
+                <g clip-path="url(#clip0_2004_2786)">
+                  <path
+                    d="M25.0003 20.4931C25.0003 18.0081 22.978 15.9858 20.4931 15.9858C18.0081 15.9858 15.9858 18.0081 15.9858 20.4931C15.9858 22.978 18.0081 25.0003 20.4931 25.0003C22.978 25.0003 25.0003 22.978 25.0003 20.4931ZM20.4931 23.4979C18.8359 23.4979 17.4882 22.1502 17.4882 20.4931C17.4882 18.8359 18.8359 17.4882 20.4931 17.4882C22.1502 17.4882 23.4979 18.8359 23.4979 20.4931C23.4979 22.1502 22.1502 23.4979 20.4931 23.4979Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M30.2586 26.5029C28.7877 26.5029 27.3785 26.9401 26.2246 27.7033C24.8169 26.0251 22.7255 25.0005 20.493 25.0005C16.3508 25.0005 12.981 28.3704 12.981 32.5125C12.981 33.3418 13.654 34.0149 14.4834 34.0149H25.0002H26.5026H35.517C36.3463 34.0149 37.0194 33.3418 37.0194 32.5125C37.0194 29.1982 33.9861 26.5029 30.2586 26.5029ZM25.0002 32.5125H23.4978H14.4834C14.4834 29.1937 17.1742 26.5029 20.493 26.5029C22.3424 26.5029 23.9816 27.3487 25.0798 28.6649C25.0963 28.6859 25.1114 28.7084 25.1279 28.7295C25.4374 29.1096 25.7093 29.5227 25.9197 29.9704C26.2832 30.7442 26.5026 31.6005 26.5026 32.5125H25.0002ZM28.005 32.5125C28.005 31.4263 27.7616 30.3551 27.2793 29.3319C27.2177 29.1997 27.1501 29.069 27.0795 28.9398C28.002 28.3373 29.1288 28.0053 30.2586 28.0053C33.1582 28.0053 35.517 30.0275 35.517 32.5125H28.005Z"
+                    fill="white"
+                  />
+                  <path
+                    d="M34.0145 22.7467C34.0145 20.6719 32.3333 18.9907 30.2585 18.9907C28.1836 18.9907 26.5024 20.6719 26.5024 22.7467C26.5024 24.8216 28.1836 26.5027 30.2585 26.5027C32.3333 26.5027 34.0145 24.8216 34.0145 22.7467ZM30.2585 25.0003C29.016 25.0003 28.0048 23.9892 28.0048 22.7467C28.0048 21.5042 29.016 20.4931 30.2585 20.4931C31.5009 20.4931 32.5121 21.5042 32.5121 22.7467C32.5121 23.9892 31.5009 25.0003 30.2585 25.0003Z"
+                    fill="white"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2004_2786">
+                    <rect
+                      width="24.0385"
+                      height="24.0385"
+                      fill="white"
+                      transform="translate(12.981 12.981)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="us-item-content">
+              <h3>24/7 support</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands" aria-label="Our partners">
+      <ul class="brands-track">
+        <li class="brand">
+          <svg class="brand-logo" width="40" height="40" aria-hidden="true">
+            <use href="#icon-brand" />
+          </svg>
+          <span class="brand-text"
+            ><strong>TECHBRAND</strong
+            ><small>Your tagline goes here</small></span
+          >
+        </li>
+        <li class="brand">
+          <svg class="brand-logo" width="40" height="40" aria-hidden="true">
+            <use href="#icon-brand" />
+          </svg>
+          <span class="brand-text"
+            ><strong>TECHBRAND</strong
+            ><small>Your tagline goes here</small></span
+          >
+        </li>
+        <li class="brand brand-active">
+          <svg class="brand-logo" width="40" height="40" aria-hidden="true">
+            <use href="#icon-brand" />
+          </svg>
+          <span class="brand-text"
+            ><strong>TECHBRAND</strong
+            ><small>Your tagline goes here</small></span
+          >
+        </li>
+        <li class="brand">
+          <svg class="brand-logo" width="40" height="40" aria-hidden="true">
+            <use href="#icon-brand" />
+          </svg>
+          <span class="brand-text"
+            ><strong>TECHBRAND</strong
+            ><small>Your tagline goes here</small></span
+          >
+        </li>
+        <li class="brand">
+          <svg class="brand-logo" width="40" height="40" aria-hidden="true">
+            <use href="#icon-brand" />
+          </svg>
+          <span class="brand-text"
+            ><strong>TECHBRAND</strong
+            ><small>Your tagline goes here</small></span
+          >
+        </li>
+      </ul>
+    </section>
+
     <section class="testimonials" id="testimonials">
-      <p class="testimonial-label">Testimonials</p>
-      <h2 class="testimonial-title">REVIEWED BY OUR CLIENTS</h2>
-      <p class="testimonial-text">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus aperiam
-        laborum facere dolores repudiandae, ducimus consequatur nihil earum
-        pariatur quae?
-      </p>
-      <a href="#" class="discover-btn"
-        >Discover More <span class="line"></span
-      ></a>
-      <!--  Review Cards -->
+      <div class="testimonial-intro">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">REVIEWED BY OUR CLIENTS</h2>
+        <p class="testimonial-text">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus
+          aperiam laborum facere dolores repudiandae, ducimus consequatur nihil
+          earum pariatur quae?
+        </p>
+        <a href="#" class="btn">Discover More <span class="line"></span></a>
+      </div>
+
       <div class="reviews">
-        <!-- AAron's Review Card -->
         <article class="review-card">
           <img
-            src="./Asset/aaron.jpg"
-            alt="AAron Caldwel"
+            src="./assets/aaron.jpg"
+            alt="Aaron Caldwell"
             class="review-photo"
           />
-          <h3 class="review-name">AAron Caldwell</h3>
+          <h3 class="review-name">Aaron Caldwell</h3>
           <p class="review-job">Freelance Writer</p>
           <p class="review-text">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            Laudantium, beatae?
+            “Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            Laudantium, beatae?”
           </p>
           <p class="review-rating">
-            <span aria-hidden="true" class="rating-stars"> ★★★★★ </span>
-            <span class="rating-score"> 5.0 </span> / 5.0
+            <span aria-hidden="true" class="rating-stars">★★★★★</span>
+            <span class="rating-score">5.0</span> / 5.0
           </p>
         </article>
-        <!-- Amanda's Review Crd -->
+
         <article class="review-card review-card-grey">
           <img
-            src="./Asset/amanda.jpg"
+            src="./assets/amanda.jpg"
             alt="Amanda Beatrix"
             class="review-photo"
           />
           <h3 class="review-name">Amanda Beatrix</h3>
           <p class="review-job">Lawyer</p>
           <p class="review-text">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            Laudantium, beatae?
+            “Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            Laudantium, beatae?”
           </p>
           <p class="review-rating">
-            <span aria-hidden="true" class="rating-stars"> ★★★★★ </span>
-            <span class="rating-score"> 5.0</span> / 5.0
+            <span aria-hidden="true" class="rating-stars">★★★★★</span>
+            <span class="rating-score">5.0</span> / 5.0
           </p>
         </article>
       </div>
     </section>
-    <!-- Blog and news Section -->
+
     <section class="blog" id="blog">
-      <p class="blog-label">Blog &amp; News</p>
-      <h2 class="blog-title">Our Recently Post</h2>
+      <p class="section-label">Blog &amp; News</p>
+      <h2 class="section-title">Our Recently Post</h2>
 
       <div class="posts">
-        <!-- First Post -->
         <article class="post-card">
           <div class="post-image-wrap">
             <img
-              src="./Asset/rent-tips.jpg"
+              src="./assets/rent-tips.jpg"
               alt="A salesman showing a rental agreement to a woman in a car"
               class="post-image"
             />
             <span class="post-tag">Rent Tips</span>
           </div>
-
           <div class="post-body">
             <h3 class="post-title">
               A complete guide on how not to be accused of stealing a rented car
@@ -91,11 +898,18 @@
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
               eiusmod tempor.
             </p>
-
             <div class="post-footer">
-              <div class="post-author">
-                <img src="./Asset/abigail.jpg" alt="" class="author-photo" />
-                <span class="author-name">Abigail Barnes</span>
+              <div class="post-meta">
+                <div class="post-author">
+                  <img src="./assets/abigail.jpg" alt="" class="author-photo" />
+                  <span class="author-name">Abigail Barnes</span>
+                </div>
+                <span class="post-date">
+                  <svg width="16" height="16">
+                    <use href="#icon-calendar" />
+                  </svg>
+                  10 March 2024
+                </span>
               </div>
               <a href="#" class="read-more"
                 >Read More <span class="line"></span
@@ -104,17 +918,15 @@
           </div>
         </article>
 
-        <!-- Second Post -->
         <article class="post-card post-card-grey">
           <div class="post-image-wrap">
             <img
-              src="./Asset/car-rentals.jpg"
+              src="./assets/car-rentals.jpg"
               alt="A smiling driver at the wheel of a rental car"
               class="post-image"
             />
             <span class="post-tag post-tag-news">News</span>
           </div>
-
           <div class="post-body">
             <h3 class="post-title">
               Top 5 most prestigious self-drive car rental services in town
@@ -123,11 +935,18 @@
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
               eiusmod tempor.
             </p>
-
             <div class="post-footer">
-              <div class="post-author">
-                <img src="./Asset/abigail.jpg" alt="" class="author-photo" />
-                <span class="author-name">Abigail Barnes</span>
+              <div class="post-meta">
+                <div class="post-author">
+                  <img src="./assets/abigail.jpg" alt="" class="author-photo" />
+                  <span class="author-name">Abigail Barnes</span>
+                </div>
+                <span class="post-date">
+                  <svg width="16" height="16">
+                    <use href="#icon-calendar" />
+                  </svg>
+                  12 March 2024
+                </span>
               </div>
               <a href="#" class="read-more"
                 >Read More <span class="line"></span
@@ -137,16 +956,13 @@
         </article>
       </div>
 
-      <a href="#" class="discover-btn"
-        >Discover More Blog <span class="line"></span
-      ></a>
+      <a href="#" class="btn">Discover More Blog <span class="line"></span></a>
     </section>
 
-    <!-- FOOTER SECTION -->
     <footer class="footer" id="footer">
       <div class="footer-brand">
-        <a href="#" class="footer-logo">
-          <img src="./Asset/logo.png" alt="" class="footer-logo-img" />
+        <a href="#home" class="footer-logo">
+          <img src="./assets/logo.png" alt="" class="footer-logo-img" />
           <span>DRIVEWAYS</span>
         </a>
         <p class="footer-text">
